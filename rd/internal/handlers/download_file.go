@@ -40,7 +40,6 @@ type downloadProgressModel struct {
 type downloadErrMsg error
 
 type downloadMsg struct {
-	err          error
 	progressSize float64
 }
 
@@ -129,7 +128,7 @@ func (d *downloader) Start() {
 
 	callback := func(info req.DownloadInfo) {
 		if info.Response.StatusCode >= 300 {
-			d.p.Send(downloadErrMsg(fmt.Errorf("Status :: %v", info.Response.Status)))
+			d.p.Send(downloadErrMsg(fmt.Errorf("http status :: %v", info.Response.Status)))
 		}
 
 		if info.Response.Response != nil {

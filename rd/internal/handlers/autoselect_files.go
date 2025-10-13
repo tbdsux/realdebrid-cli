@@ -133,12 +133,12 @@ func AutoSelectFiles(torrentId string, rd *realdebrid.RealDebridClient) error {
 	p := tea.NewProgram(initialAutoSelectTorrent(torrentId, rd))
 	r, err := p.Run()
 	if err != nil {
-		return fmt.Errorf("Error running program: %v", err)
+		return fmt.Errorf("failed to call auto selct files: %v", err)
 	}
 
 	output := r.(autoSelectTorrentModel)
 	if output.err != nil {
-		return fmt.Errorf("Error: %v", output.err)
+		return output.err
 	}
 
 	return nil

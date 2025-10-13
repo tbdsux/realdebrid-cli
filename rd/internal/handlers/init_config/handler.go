@@ -69,12 +69,12 @@ func AskConfigForSetup() (*configModel, error) {
 	p := tea.NewProgram(initialConfigModel())
 	r, err := p.Run()
 	if err != nil {
-		return nil, fmt.Errorf("Error running program: %v", err)
+		return nil, fmt.Errorf("failed to request for config keys: %v", err)
 	}
 
 	output := r.(configModel)
 	if output.err != nil {
-		return nil, fmt.Errorf("Error: %v", output.err)
+		return nil, output.err
 	}
 
 	return &output, nil

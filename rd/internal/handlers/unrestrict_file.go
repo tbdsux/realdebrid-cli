@@ -140,12 +140,12 @@ func HandleUnrestrictFileLink(link string, rd *realdebrid.RealDebridClient) (*un
 	p := tea.NewProgram(initialUnrestrictFileModel(link, rd))
 	r, err := p.Run()
 	if err != nil {
-		return nil, fmt.Errorf("Error running program: %v", err)
+		return nil, fmt.Errorf("failed to call unrestrict file links: %v", err)
 	}
 
 	output := r.(unrestrictFileModel)
 	if output.err != nil {
-		return nil, fmt.Errorf("Error: %v", output.err)
+		return nil, output.err
 	}
 
 	return &output, nil

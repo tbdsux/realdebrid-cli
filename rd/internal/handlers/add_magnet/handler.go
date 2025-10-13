@@ -79,12 +79,12 @@ func HandleAskMagnetLink() (*addMagnetModel, error) {
 	p := tea.NewProgram(initialAddMagnetModel())
 	r, err := p.Run()
 	if err != nil {
-		return nil, fmt.Errorf("Error running program: %v", err)
+		return nil, fmt.Errorf("failed to request for magnet link: %v", err)
 	}
 
 	output := r.(addMagnetModel)
 	if output.err != nil {
-		return nil, fmt.Errorf("Error: %v", output.err)
+		return nil, output.err
 	}
 
 	return &output, err

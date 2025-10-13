@@ -138,12 +138,12 @@ func HandleUploadMagnetLink(magnetLink string, rd *realdebrid.RealDebridClient) 
 	p := tea.NewProgram(initialUploadMagnetModel(magnetLink, rd))
 	r, err := p.Run()
 	if err != nil {
-		return nil, fmt.Errorf("Error running program: %v", err)
+		return nil, fmt.Errorf("failed to call upload magnet link: %v", err)
 	}
 
 	output := r.(uploadMagnetModel)
 	if output.err != nil {
-		return nil, fmt.Errorf("Error: %v", output.err)
+		return nil, output.err
 	}
 
 	return &output, nil

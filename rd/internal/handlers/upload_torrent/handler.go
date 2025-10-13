@@ -137,12 +137,12 @@ func HandleUploadTorrent(torrentFile string, rd *realdebrid.RealDebridClient) (*
 	p := tea.NewProgram(initialUploadTorrentModel(torrentFile, rd))
 	r, err := p.Run()
 	if err != nil {
-		return nil, fmt.Errorf("Error running program: %v", err)
+		return nil, fmt.Errorf("failed to call upload torrent: %v", err)
 	}
 
 	output := r.(uploadTorrentModel)
 	if output.err != nil {
-		return nil, fmt.Errorf("Error: %v", output.err)
+		return nil, output.err
 	}
 
 	return &output, nil
